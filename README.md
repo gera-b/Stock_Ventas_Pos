@@ -1,38 +1,37 @@
 # Stock & Ventas POS
 
-Sistema web de **Punto de Venta (POS) y Control de Inventario** desarrollado en **PHP 8 (PDO)**, **MySQL** y **Bootstrap 5**.  
-Diseñado con una arquitectura modular y buenas prácticas de seguridad y mantenimiento para entornos locales (XAMPP).
+Sistema de punto de venta (POS) y control de inventario desarrollado en **PHP 8**, **MySQL (InnoDB)** con **PDO** y **Bootstrap 5**. Diseñado con arquitectura modular para gestionar catálogo de productos, alertas de stock mínimo y registro de ventas.
 
----
+## Características principales
 
-## Características Principales
+* **Panel general (`index.php`):** KPIs en tiempo real de productos en catálogo, alertas de stock bajo/sin stock, cantidad de ventas registradas y total facturado.
+* **Gestión de productos (`productos.php`):** Alta, edición, control de existencias y umbral de `stock_minimo`.
+* **Registro de ventas (`ventas.php`):** Carga de ventas con método de pago (`efectivo`, `transferencia`, `tarjeta`) y seguimiento en base de datos relacional.
+* **Configuración segura:** Credenciales excluidas mediante `.gitignore` y plantilla de referencia en `config/conexion.example.php`.
 
-* **Panel General (`index.php`):** métricas en tiempo real de productos en catálogo, alertas de stock bajo o sin stock, cantidad de ventas y total facturado.
-* **Gestión de Productos (`productos.php`):**
-  * Alta, edición y reposición rápida de stock.
-  * Eliminación protegida (impide borrar productos que ya figuran en ventas registradas para preservar la integridad del historial).
-  * Indicadores visuales de estado (`OK`, `Reponer`, `Sin stock`).
-* **Punto de Venta (`ventas.php`):**
-  * Armado de ticket multi-producto en sesión (`$_SESSION`).
-  * Validación de stock disponible antes y durante la confirmación de la venta.
-  * Registro atómico de ventas y descuento de inventario mediante **transacciones PDO** (`beginTransaction`, `commit`, `rollBack`).
-* **Patrón Post / Redirect / Get (PRG):** alertas flash en sesión que evitan el reenvío duplicado de formularios al recargar la página (`F5`).
+## Stack tecnológico
 
----
+* **Backend:** PHP 8+ (PDO)
+* **Base de datos:** MySQL / MariaDB (InnoDB)
+* **Frontend:** HTML5, CSS3, JavaScript, Bootstrap 5
+* **Entorno local:** XAMPP (Apache + MySQL)
 
-## Estructura del Proyecto
+## Estructura del proyecto
 
 ```text
 Stock_Ventas_Pos/
 ├── config/
-│   └── conexion.php        # Conexión centralizada a MySQL con PDO y manejo de excepciones
+│   └── conexion.example.php
 ├── database/
-│   └── schema.sql          # Script SQL con la estructura de tablas y claves foráneas
+│   └── schema.sql
 ├── includes/
-│   ├── helpers.php         # Funciones auxiliares (PRG, escape XSS, formato de moneda y validaciones)
-│   ├── layout_top.php      # Cabecera HTML, Bootstrap 5 y barra de navegación compartida
-│   └── layout_bottom.php   # Cierre de contenedor principal y scripts JS comunes
-├── index.php               # Dashboard con indicadores y alertas de reposición
-├── productos.php           # CRUD completo de productos y control de stock
-├── ventas.php              # Carrito en sesión y confirmación de ventas con transacción PDO
-└── README.md               # Documentación del proyecto 
+├── screenshots/
+│   ├── panel.png
+│   ├── productos.png
+│   └── ventas.png
+├── .gitignore
+├── index.php
+├── LICENSE
+├── productos.php
+├── README.md
+└── ventas.php

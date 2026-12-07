@@ -1,0 +1,17 @@
+# Archivos generados por el sistema operativo (Windows / macOS)
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Configuración local con credenciales reales (se sube conexion.example.php en su lugar)
+config/conexion.php
+
+# Variables de entorno y archivos temporales
+.env
+.env.local
+*.log
+
+# Dependencias externas y configuración del editor
+vendor/
+node_modules/
+.vscode/
